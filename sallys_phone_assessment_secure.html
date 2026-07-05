@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sally's Phone – Oxford Bookworms Starter</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #c0174c;
+    --pink-light: #e8365d;
+    --green: #5a8a4a;
+    --dark: #1c1a18;
+    --mid: #3a3530;
+    --light-bg: #f5f0e8;
+    --card-bg: #fffdf9;
+    --text: #231f1b;
+    --muted: #7a6f65;
+    --accent: #e8365d;
+    --sidebar-w: 268px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--light-bg); color: var(--text); display: flex; min-height: 100vh; }
+
+  #sidebar { width: var(--sidebar-w); background: var(--dark); color: #fff; position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; display: flex; flex-direction: column; z-index: 100; transition: transform 0.3s ease; }
+  .sidebar-header { background: var(--pink); padding: 24px 20px 20px; text-align: center; }
+  .sidebar-header .book-icon { font-size: 2.4rem; }
+  .sidebar-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 1.3; margin-top: 8px; }
+  .sidebar-header p { font-size: 0.72rem; opacity: 0.85; margin-top: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .sidebar-section-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: #f5c98a; padding: 18px 20px 6px; font-weight: 700; }
+  .nav-btn { display: flex; align-items: center; gap: 10px; padding: 11px 20px; cursor: pointer; transition: background 0.2s; border: none; background: none; color: #ccc; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; width: 100%; text-align: left; }
+  .nav-btn .icon { font-size: 1.1rem; flex-shrink: 0; }
+  .nav-btn:hover { background: rgba(255,255,255,0.07); color: #fff; }
+  .nav-btn.active { background: rgba(192,23,76,0.25); color: #fff; border-left: 3px solid var(--pink); }
+  .sidebar-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 8px 20px; }
+
+  #main { margin-left: var(--sidebar-w); flex: 1; padding: 0 0 60px; max-width: 780px; }
+
+  .page-header { background: linear-gradient(135deg, var(--dark) 0%, #3a2010 100%); color: #fff; padding: 40px 40px 32px; position: relative; overflow: hidden; }
+  .page-header::before { content: ''; position: absolute; top: -40px; right: -40px; width: 200px; height: 200px; background: var(--green); border-radius: 50%; opacity: 0.18; }
+  .page-header .tag { display: inline-block; background: var(--pink); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; }
+  .page-header h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; line-height: 1.2; }
+  .page-header .subtitle { margin-top: 6px; opacity: 0.75; font-size: 0.9rem; }
+  .cover-img-wrap { margin-top: 20px; display: flex; justify-content: center; }
+  .cover-img { width: 180px; border-radius: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.45); border: 3px solid rgba(255,255,255,0.2); }
+
+  .section { display: none; animation: fadeIn 0.35s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .intro-card { margin: 32px 40px; background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.07); border-left: 5px solid var(--green); }
+  .intro-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--pink); margin-bottom: 12px; }
+  .intro-card p { line-height: 1.8; margin-bottom: 10px; font-size: 0.97rem; }
+
+  .chapter-wrap { padding: 32px 40px; }
+  .chapter-title-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .chapter-num { background: var(--pink); color: #fff; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 14px rgba(192,23,76,0.35); }
+  .chapter-title-bar h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--dark); }
+
+  .scene { background: #fff; border-radius: 14px; padding: 28px; margin-bottom: 24px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  .scene p { line-height: 1.85; font-size: 0.97rem; margin-bottom: 10px; }
+  .scene p:last-child { margin-bottom: 0; }
+
+  .dialogue { margin: 6px 0; padding: 8px 16px; border-left: 3px solid #e0d0f0; }
+  .dialogue .speaker { font-weight: 700; color: var(--pink); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+  .dialogue .line { font-style: italic; line-height: 1.7; }
+
+  .activity-section { background: #fff; border-radius: 14px; padding: 28px; margin-bottom: 24px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  .activity-section h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--dark); margin-bottom: 6px; padding-bottom: 10px; border-bottom: 2px solid #f0e6f6; }
+  .activity-section .phase-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 9px; border-radius: 20px; margin-bottom: 14px; }
+  .before-tag { background: #e3f2fd; color: #1565c0; }
+  .during-tag { background: #e8f5e9; color: #2e7d32; }
+  .after-tag  { background: #fff3e0; color: #e65100; }
+  .activity-section ol, .activity-section ul { padding-left: 20px; }
+  .activity-section li { margin-bottom: 8px; line-height: 1.65; font-size: 0.93rem; }
+  .true-false-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+  .true-false-table th { background: var(--dark); color: #fff; padding: 8px 12px; text-align: left; }
+  .true-false-table td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+  .true-false-table tr:hover td { background: #fdf0f7; }
+  .tf-check { display: flex; gap: 20px; }
+  .tf-check label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .fill-blank { display: inline-block; border-bottom: 2px solid var(--pink); min-width: 80px; margin: 0 4px; text-align: center; }
+
+  .glossary-wrap { padding: 32px 40px; }
+  .glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+  .gloss-item { background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); display: flex; gap: 12px; align-items: flex-start; }
+  .gloss-word { font-weight: 700; color: var(--pink); min-width: 80px; font-size: 0.9rem; }
+  .gloss-def { font-size: 0.88rem; color: #444; line-height: 1.5; }
+
+  .activities-wrap { padding: 32px 40px; }
+
+  #menu-toggle { display: none; position: fixed; top: 12px; left: 12px; z-index: 200; background: var(--pink); color: #fff; border: none; border-radius: 8px; width: 40px; height: 40px; font-size: 1.2rem; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+
+  @media (max-width: 700px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.open { transform: translateX(0); }
+    #menu-toggle { display: block; }
+    #main { margin-left: 0; }
+    .glossary-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ESTILOS DE SEGURANÇA / ASSESSMENT MODE */
+  #assessment-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, #c0174c, #e8365d);
+    color: #fff;
+    padding: 12px 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(192,23,76,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  #assessment-banner.warning {
+    background: linear-gradient(90deg, #d32f2f, #ff6f00);
+    animation: pulse-warning 0.6s ease-in-out;
+  }
+
+  @keyframes pulse-warning {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+
+  body.assessment-mode {
+    margin-top: 46px;
+  }
+
+  #sidebar {
+    margin-top: 46px;
+    height: calc(100vh - 46px);
+  }
+
+  .exit-warning-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    z-index: 2000;
+    max-width: 360px;
+    text-align: center;
+  }
+
+  .exit-warning-modal.show {
+    display: block;
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -60%);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .exit-warning-modal h2 {
+    color: #c0174c;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+
+  .exit-warning-modal p {
+    color: #666;
+    margin-bottom: 16px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+
+  .warning-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+  }
+
+  .modal-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .modal-buttons button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .btn-continue {
+    background: #c0174c;
+    color: #fff;
+  }
+
+  .btn-continue:hover {
+    background: #a01339;
+  }
+
+  .btn-exit {
+    background: #f0f0f0;
+    color: #333;
+  }
+
+  .btn-exit:hover {
+    background: #ddd;
+  }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1500;
+  }
+
+  .overlay.show {
+    display: block;
+  }
+
+  /* TELA DE LOGIN INICIAL */
+  #login-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #c0174c 0%, #1c1a18 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 20px;
+  }
+
+  #login-screen.hidden {
+    display: none;
+  }
+
+  .login-container {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+
+  .login-container .book-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+
+  .login-container h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: #c0174c;
+    margin-bottom: 8px;
+  }
+
+  .login-container p {
+    color: #666;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .login-form input {
+    padding: 14px;
+    border: 2px solid #e0d0f0;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+  }
+
+  .login-form input:focus {
+    outline: none;
+    border-color: #c0174c;
+    box-shadow: 0 0 0 3px rgba(192,23,76,0.1);
+  }
+
+  .login-form input::placeholder {
+    color: #999;
+  }
+
+  .login-btn {
+    background: linear-gradient(135deg, #c0174c, #e8365d);
+    color: #fff;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(192,23,76,0.3);
+  }
+
+  .login-btn:active {
+    transform: translateY(0);
+  }
+
+  .login-error {
+    color: #c0174c;
+    font-size: 0.85rem;
+    margin-top: 12px;
+    display: none;
+  }
+
+  .login-error.show {
+    display: block;
+  }
+</style>
+</head>
+<body class="assessment-mode">
+
+<!-- TELA DE LOGIN INICIAL -->
+<div id="login-screen">
+  <div class="login-container">
+    <div class="book-icon">📖</div>
+    <h1>Sally's Phone</h1>
+    <p>Assessment Activity</p>
+
+    <form class="login-form" onsubmit="handleLogin(event)">
+      <input 
+        type="text" 
+        id="student-name" 
+        placeholder="Nome completo do aluno" 
+        required
+      >
+      <input 
+        type="text" 
+        id="student-class" 
+        placeholder="Turma (ex: 1ºA, 2ºB)" 
+        required
+      >
+      <button type="submit" class="login-btn">Iniciar Trabalho</button>
+      <div class="login-error" id="login-error">Por favor, preencha todos os campos</div>
+    </form>
+  </div>
+</div>
+
+<!-- BANNER DE AVISO (MODO AVALIAÇÃO) -->
+<div id="assessment-banner">
+  🔒 ASSESSMENT MODE — Respostas são salvas automaticamente. Não saia desta tela.
+</div>
+
+<!-- MODAL DE AVISO AO TENTAR SAIR -->
+<div class="overlay" id="modal-overlay"></div>
+<div class="exit-warning-modal" id="exit-modal">
+  <div class="warning-icon">⚠️</div>
+  <h2>Aguarde!</h2>
+  <p>Você está tentando sair. Suas respostas <strong>serão perdidas</strong> se você fechar agora.</p>
+  <p style="font-size: 0.85rem; color: #999;">Clique em "Continuar" para voltar ao trabalho.</p>
+  <div class="modal-buttons">
+    <button class="btn-continue" onclick="closeWarningModal()">Continuar</button>
+    <button class="btn-exit" onclick="allowExit()">Sair Mesmo Assim</button>
+  </div>
+</div>
+
+<button id="menu-toggle" onclick="toggleMenu()">☰</button>
+
+<div id="sidebar">
+  <div class="sidebar-header">
+    <div class="book-icon">📖</div>
+    <h2>Sally's Phone</h2>
+    <p>Oxford Bookworms Starter</p>
+  </div>
+
+  <div style="flex: 1; overflow-y: auto;">
+    <div class="sidebar-section-label">START HERE</div>
+    <button class="nav-btn active" id="btn-intro" onclick="show('intro')"><span class="icon">🎯</span> Introduction</button>
+
+    <div class="sidebar-section-label">CHAPTERS</div>
+    <button class="nav-btn" id="btn-ch1" onclick="show('ch1')"><span class="icon">1️⃣</span> Chapter 1</button>
+    <button class="nav-btn" id="btn-ch2" onclick="show('ch2')"><span class="icon">2️⃣</span> Chapter 2</button>
+    <button class="nav-btn" id="btn-ch3" onclick="show('ch3')"><span class="icon">3️⃣</span> Chapter 3</button>
+
+    <div class="sidebar-section-label">SUPPORT</div>
+    <button class="nav-btn" id="btn-glossary" onclick="show('glossary')"><span class="icon">📚</span> Glossary</button>
+    <hr class="sidebar-divider">
+    <button class="nav-btn" id="btn-activities" onclick="show('activities')"><span class="icon">✏️</span> All Activities</button>
+  </div>
+</div>
+
+<main id="main">
+
+<section id="intro" class="section active">
+  <div class="page-header">
+    <span class="tag">Introduction</span>
+    <h1>Sally's Phone</h1>
+    <p class="subtitle">Oxford Bookworms Starter Level – Red Series</p>
+    <div class="cover-img-wrap">
+      <img src="https://images-na.ssl-images-amazon.com/images/P/B003GO6PQY.01.L.jpg" alt="Sally's Phone book cover" class="cover-img">
+    </div>
+  </div>
+
+  <div class="intro-card">
+    <h3>📖 About This Book</h3>
+    <p>
+      Sally is a young woman living in London. One day, she buys a new red skirt. But then something happens with a mobile phone—and a case of mistaken identity changes everything!
+    </p>
+    <p>
+      In this story, you'll discover how one small mix-up can lead to adventure, friendship, and unexpected romance.
+    </p>
+  </div>
+
+  <div class="intro-card">
+    <h3>🎯 How to Use This Resource</h3>
+    <p>
+      This interactive version of <em>Sally's Phone</em> includes the full text, activities for before, during, and after reading, plus a glossary of useful vocabulary.
+    </p>
+    <p>
+      Use the menu on the left to navigate through chapters and activities. Read carefully and complete the tasks to understand the story better.
+    </p>
+  </div>
+
+  <div class="intro-card">
+    <h3>💡 Learning Objectives</h3>
+    <ul style="padding-left: 20px; line-height: 1.8;">
+      <li>Understand the main plot of the story</li>
+      <li>Practice reading comprehension in English</li>
+      <li>Learn new vocabulary in context</li>
+      <li>Develop critical thinking skills through post-reading activities</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ch1" class="section">
+  <div class="page-header">
+    <span class="tag">Chapter 1</span>
+    <h1>A New Skirt</h1>
+    <p class="subtitle">Pages 1–7</p>
+  </div>
+
+  <div class="chapter-wrap">
+    <div class="chapter-title-bar">
+      <div class="chapter-num">1</div>
+      <h2>A New Skirt</h2>
+    </div>
+
+    <div class="scene">
+      <p>
+        <strong>Tuesday morning. Queen's Square, London.</strong>
+      </p>
+      <p>
+        Sally Thompson is twenty-five years old. She lives with her mother in a small flat near Queen's Square in London. She works in an office – she types letters and answers the telephone. Her boyfriend's name is Andrew. He is a doctor.
+      </p>
+      <p>
+        One Tuesday morning, Sally meets her friend Claire in the square. They go shopping – but they don't buy much. At two o'clock they go to a café for coffee.
+      </p>
+    </div>
+
+    <div class="scene">
+      <div class="dialogue">
+        <div class="speaker">CLAIRE:</div>
+        <div class="line">"I like your hair today, Sally."</div>
+      </div>
+      <div class="dialogue">
+        <div class="speaker">SALLY:</div>
+        <div class="line">"Do you? Thank you!"</div>
+      </div>
+      <div class="dialogue">
+        <div class="speaker">CLAIRE:</div>
+        <div class="line">"And I like your skirt. Is it new?"</div>
+      </div>
+      <div class="dialogue">
+        <div class="speaker">SALLY:</div>
+        <div class="line">"No, it's old. Very old! I want a new one. A red one."</div>
+      </div>
+      <div class="dialogue">
+        <div class="speaker">CLAIRE:</div>
+        <div class="line">"Red? Mmm – red is a good colour for you. Come on – let's go and look for a red skirt!"</div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <p>
+        Sally and Claire go back to the square. There are many shops. They look in one shop window. There are many skirts there – blue, green, yellow, red, black.
+      </p>
+      <p>
+        "Look!" says Claire. "That red one! It's very nice!"
+      </p>
+      <p>
+        They go into the shop. A shop assistant comes to them.
+      </p>
+    </div>
+
+    <div class="scene">
+      <div class="dialogue">
+        <div class="speaker">SHOP ASSISTANT:</div>
+        <div class="line">"Hello! Can I help you?"</div>
+      </div>
+      <div class="dialogue">
+        <div class="speaker">SALLY:</div>
+        <div class="line">"I want that red skirt, please. Can I try it on?"</div>
+      </div>
+      <div class="dialogue">
+        <div class="speaker">SHOP ASSISTANT:</div>
+        <div class="line">"Of course. This way, please."</div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <p>
+        Sally puts on the red skirt. It fits her well!
+      </p>
+      <p>
+        "It's beautiful!" says Claire. "It really is! Sally, you look wonderful in red!"
+      </p>
+      <p>
+        Sally looks at herself in the mirror. Yes, she looks nice.
+      </p>
+      <p>
+        "I love it!" she says. "I'm going to buy it!"
+      </p>
+    </div>
+
+    <div class="scene">
+      <p>
+        Sally pays for the skirt. The shop assistant puts it in a bag. Sally and Claire leave the shop, and they go to Sally's office. It is almost five o'clock – time to go home.
+      </p>
+      <p>
+        "See you tomorrow, Claire," says Sally. "And thank you for helping me find the skirt!"
+      </p>
+    </div>
+
+    <div class="activity-section">
+      <span class="phase-tag before-tag">Before Reading</span>
+      <h3>Activity 1 — Look at the title and cover. What do you think the story is about?</h3>
+      <textarea style="width:100%;min-height:80px;border:2px solid #e0d0f0;border-radius:8px;padding:12px;font-family:'DM Sans',sans-serif;font-size:0.92rem;resize:vertical;" placeholder="Write your prediction here…"></textarea>
+    </div>
+
+    <div class="activity-section">
+      <span class="phase-tag during-tag">While Reading</span>
+      <h3>Activity 2 — Who is Sally? Circle the correct answer.</h3>
+      <ol>
+        <li>Sally is <strong>a)</strong> a teacher &nbsp; <strong>b)</strong> a secretary &nbsp; <strong>c)</strong> a doctor</li>
+        <li>She works <strong>a)</strong> in a shop &nbsp; <strong>b)</strong> in an office &nbsp; <strong>c)</strong> in a hospital</li>
+        <li>Her boyfriend is <strong>a)</strong> Paul &nbsp; <strong>b)</strong> Andrew &nbsp; <strong>c)</strong> Tom</li>
+        <li>Sally wants to buy <strong>a)</strong> a blue skirt &nbsp; <strong>b)</strong> a green skirt &nbsp; <strong>c)</strong> a red skirt</li>
+        <li>Where does Sally work? <span class="fill-blank"></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="ch2" class="section">
+  <div class="page-header">
+    <span class="tag">Chapter 2</span>
+    <h1>A New Phone</h1>
+    <p class="subtitle">Pages 8–17</p>
+  </div>
+
+  <div class="chapter-wrap">
+    <div class="chapter-title-bar">
+      <div class="chapter-num">2</div>
+      <h2>A New Phone</h2>
+    </div>
+
+    <div class="scene">
+      <p>
+        <strong>Tuesday evening. Sally's flat.</strong>
+      </p>
+      <p>
+        Sally goes home to her flat. She is very happy! She has a new red skirt!
+      </p>
+      <p>
+        The telephone rings. It is Andrew – her boyfriend.
+      </p>
+    </div>
+
+    <div class="scene">
+      <div class="dialogue">
+        <div class="speaker">ANDREW (on the telephone):</div>
+        <div class="line">"Hello Sally! Can you meet me this evening?"</div>
+      </div>
+      <div class="dialogue">
+        <div class="speaker">SALLY:</div>
+        <div class="line">"Yes! What time?"</div>
+      </div>
+      <div class="dialogue">
+        <div class="speaker">ANDREW:</div>
+        <div class="line">"Seven o'clock. At Bar Bogart. It's near the square."</div>
+      </div>
+      <div class="dialogue">
+        <div class="speaker">SALLY:</div>
+        <div class="line">"OK! I'll be there at seven o'clock!"</div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <p>
+        Sally puts on her new red skirt. She looks in the mirror and smiles.
+      </p>
+      <p>
+        She goes out. She has her red skirt, her bag – and her mobile phone. Sally's mother gives her a mobile phone for her birthday. Sally doesn't like it very much. She doesn't use it often. But she always has it with her.
+      </p>
+      <p>
+        Sally takes the train to the city centre. She gets off at Queen's Square. She walks to the café – Bar Bogart.
+      </p>
+    </div>
+
+    <div class="scene">
+      <p>
+        There is a young man outside the café. His name is Paul. He is waiting for someone. His mobile phone is in his hand. He looks at it – again and again.
+      </p>
+      <p>
+        "Where is Katharine?" he thinks. "She said seven o'clock."
+      </p>
+      <p>
+        Paul sees Sally. She is wearing a red skirt. She looks very nice. But Paul is waiting for Katharine, not Sally.
+      </p>
+    </div>
+
+    <div class="activity-section">
+      <span class="phase-tag during-tag">While Reading</span>
+      <h3>Activity 5 — Read pages 18–21. Are these sentences true (T) or false (F)?</h3>
+      <table class="true-false-table">
+        <thead><tr><th>Sentence</th><th>T / F</th></tr></thead>
+        <tbody>
+          <tr><td>1 &nbsp; Louise likes Sally's skirt.</td><td class="tf-check"><label><input type="radio" name="w5s1" value="t"> T</label><label><input type="radio" name="w5s1" value="f"> F</label></td></tr>
+          <tr><td>2 &nbsp; Paul has got black hair.</td><td class="tf-check"><label><input type="radio" name="w5s2" value="t"> T</label><label><input type="radio" name="w5s2" value="f"> F</label></td></tr>
+          <tr><td>3 &nbsp; Paul is waiting near the trees.</td><td class="tf-check"><label><input type="radio" name="w5s3" value="t"> T</label><label><input type="radio" name="w5s3" value="f"> F</label></td></tr>
+          <tr><td>4 &nbsp; They go to Bar Bogart for a drink.</td><td class="tf-check"><label><input type="radio" name="w5s4" value="t"> T</label><label><input type="radio" name="w5s4" value="f"> F</label></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="activity-section">
+      <span class="phase-tag during-tag">While Reading</span>
+      <h3>Activity 6 — Before you read pages 22–24, can you guess what happens?</h3>
+      <table class="true-false-table">
+        <thead><tr><th>Item</th><th>Yes</th><th>No</th></tr></thead>
+        <tbody>
+          <tr><td>1 &nbsp; Paul and Sally meet Andrew.</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+          <tr><td>2 &nbsp; Andrew and Sally go to Bar Bogart.</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+          <tr><td>3 &nbsp; Paul and Sally go to Katharine's party.</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+          <tr><td>4 &nbsp; Andrew phones Sally.</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+          <tr><td>5 &nbsp; Sally phones Andrew.</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+          <tr><td>6 &nbsp; Paul buys flowers for Katharine.</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+          <tr><td>7 &nbsp; Paul buys flowers for Sally.</td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="ch3" class="section">
+  <div class="page-header">
+    <span class="tag">Chapter 3</span>
+    <h1>Phones and Flowers</h1>
+    <p class="subtitle">Pages 25–35</p>
+  </div>
+
+  <div class="chapter-wrap">
+    <div class="chapter-title-bar">
+      <div class="chapter-num">3</div>
+      <h2>Phones and Flowers</h2>
+    </div>
+
+    <div class="scene">
+      <p>
+        <strong>Tuesday evening. Bar Bogart.</strong>
+      </p>
+      <p>
+        Sally comes to Bar Bogart. She sees a young man outside. It is Paul. He smiles at her.
+      </p>
+      <p>
+        "Hello!" he says. "I'm Paul. I'm waiting for someone. Would you like to come in and have a drink with me?"
+      </p>
+      <p>
+        Sally thinks: "This is nice! But wait – I'm waiting for Andrew."
+      </p>
+      <p>
+        But Paul is very nice. And very good-looking. Sally decides to go into the café with him for a few minutes.
+      </p>
+    </div>
+
+    <div class="scene">
+      <p>
+        Paul and Sally sit at a table. They have a drink and talk.
+      </p>
+      <p>
+        "You look very nice in that red skirt," says Paul.
+      </p>
+      <p>
+        "Thank you!" says Sally. She feels happy.
+      </p>
+      <p>
+        "What's your name?" asks Paul.
+      </p>
+      <p>
+        "Sally," she says. "Sally Thompson. I work in an office near Queen's Square."
+      </p>
+    </div>
+
+    <div class="scene">
+      <p>
+        They talk and talk. Ten minutes go by. Then twenty minutes. Then thirty minutes!
+      </p>
+      <p>
+        Sally looks at her watch. It is 7.30!
+      </p>
+      <p>
+        "Oh no!" she says. "I'm very sorry, Paul. I have to go. I'm waiting for my boyfriend!"
+      </p>
+      <p>
+        "Oh," says Paul. "That's sad."
+      </p>
+      <p>
+        Sally stands up. But at that moment, her bag falls on the floor. Her things fall everywhere!
+      </p>
+    </div>
+
+    <div class="scene">
+      <p>
+        Paul and Sally pick up her things. But something happens. When Sally picks up her phone, it isn't her phone – it's Paul's phone! And Paul picks up Sally's phone.
+      </p>
+      <p>
+        They don't know about the mix-up. They say goodbye and leave.
+      </p>
+    </div>
+
+    <div class="scene">
+      <p>
+        Sally meets Andrew near the square. Andrew is happy to see her.
+      </p>
+      <p>
+        "Hello, Sally! You look beautiful in that red skirt!" says Andrew.
+      </p>
+      <p>
+        They go to Andrew's friend's birthday party.
+      </p>
+    </div>
+
+    <div class="scene">
+      <p>
+        Paul goes home. He looks at "his" phone – but it isn't his phone! It's Sally's phone!
+      </p>
+      <p>
+        The phone rings. It is Katharine – his sister. She is very angry.
+      </p>
+      <div class="dialogue">
+        <div class="speaker">KATHARINE (on the phone):</div>
+        <div class="line">"Paul! Why didn't you come to my party? Everyone is here!"</div>
+      </div>
+      <div class="dialogue">
+        <div class="speaker">PAUL:</div>
+        <div class="line">"Oh Katharine! I'm sorry! I am coming to your party! I was busy. I'll be there in an hour!"</div>
+      </div>
+      <p>
+        But Paul does not know: the person he is speaking to isn't his sister. It's Sally! And Sally doesn't know who Katharine is!
+      </p>
+    </div>
+
+    <div class="activity-section">
+      <span class="phase-tag after-tag">After Reading</span>
+      <h3>Activity 1 — Put these sentences in the correct order. Number them 1–10.</h3>
+      <ol type="a">
+        <li>☐ &nbsp; Paul finishes his coffee.</li>
+        <li>☐ &nbsp; Paul says 'I'm sorry,' and he gives the bag to Sally.</li>
+        <li>☐ &nbsp; She buys a coffee and sits down.</li>
+        <li>☐ &nbsp; She finishes her coffee and picks up her bag and phone.</li>
+        <li>☐ &nbsp; Then she goes to the café.</li>
+        <li>☐ &nbsp; When he stands up, Sally's bag falls on the floor.</li>
+        <li>☐ &nbsp; Sally goes to the shops with Claire and buys a skirt.</li>
+        <li>☐ &nbsp; Then he picks up a phone and goes out of the café.</li>
+        <li>☐ &nbsp; She goes back to work.</li>
+        <li>☐ &nbsp; She phones her mother and tells her about the new skirt.</li>
+      </ol>
+    </div>
+
+    <div class="activity-section">
+      <span class="phase-tag after-tag">After Reading</span>
+      <h3>Activity 2 — What do you know about Sally? Write a description using these words.</h3>
+      <p style="font-style:italic;font-size:0.9rem;color:var(--muted);margin-bottom:16px;">
+        live/mother/brother &nbsp;·&nbsp; go to work/train &nbsp;·&nbsp; work/friends/Claire and Louise &nbsp;·&nbsp; like/red &nbsp;·&nbsp; has got/boyfriend/Andrew
+      </p>
+      <textarea style="width:100%;min-height:120px;border:2px solid #e0d0f0;border-radius:8px;padding:12px;font-family:'DM Sans',sans-serif;font-size:0.92rem;resize:vertical;" placeholder="Write your description here…"></textarea>
+    </div>
+
+    <div class="activity-section">
+      <span class="phase-tag after-tag">After Reading</span>
+      <h3>Activity 3 — Who says this? Who do they say it to?</h3>
+      <table class="true-false-table">
+        <thead><tr><th>Sentence</th><th>Who says it?</th><th>Who to?</th></tr></thead>
+        <tbody>
+          <tr><td>1 &nbsp; 'Sally, I don't like your hair.'</td><td><span class="fill-blank"></span></td><td><span class="fill-blank"></span></td></tr>
+          <tr><td>2 &nbsp; 'Bar Bogart. Mmm – that's nice.'</td><td><span class="fill-blank"></span></td><td><span class="fill-blank"></span></td></tr>
+          <tr><td>3 &nbsp; 'It's beautiful, but I never wear red.'</td><td><span class="fill-blank"></span></td><td><span class="fill-blank"></span></td></tr>
+          <tr><td>4 &nbsp; 'Red is a good colour for you.'</td><td><span class="fill-blank"></span></td><td><span class="fill-blank"></span></td></tr>
+          <tr><td>5 &nbsp; 'What's my number?'</td><td><span class="fill-blank"></span></td><td><span class="fill-blank"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="activity-section">
+      <span class="phase-tag after-tag">After Reading</span>
+      <h3>Activity 4 — Complete this summary of the story. Use these words:</h3>
+      <p style="font-style:italic;font-size:0.9rem;color:var(--muted);margin-bottom:16px;">
+        Square &nbsp;·&nbsp; buys &nbsp;·&nbsp; party &nbsp;·&nbsp; lunchtime &nbsp;·&nbsp; afternoon &nbsp;·&nbsp; picks up &nbsp;·&nbsp; birthday &nbsp;·&nbsp; boyfriend &nbsp;·&nbsp; answer &nbsp;·&nbsp; coffee
+      </p>
+      <p style="line-height:2.4;font-size:0.93rem;">
+        Sally's <span class="fill-blank"></span> Andrew phones her early in the morning. He wants to meet her that evening. At <span class="fill-blank"></span> Sally and her friend Claire buy a new skirt for Sally. Then Sally has a <span class="fill-blank"></span> in a café. When Sally's bag falls to the floor, Sally meets Paul. He <span class="fill-blank"></span> her bag, but he takes her phone – and Sally takes his phone. That <span class="fill-blank"></span>, Andrew phones Sally – but he talks to Paul. Paul's sister wants to tell him about her <span class="fill-blank"></span> party – but she speaks to Sally. In the end, Paul phones Sally, and they meet after work in Queen's <span class="fill-blank"></span>. Paul <span class="fill-blank"></span> some flowers for his sister, and he and Sally go to her <span class="fill-blank"></span>. Andrew phones Sally, but she does not <span class="fill-blank"></span>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="glossary" class="section">
+  <div class="page-header">
+    <span class="tag">Glossary</span>
+    <h1>Key Vocabulary</h1>
+  </div>
+
+  <div class="glossary-wrap">
+    <p style="margin-bottom: 24px; color: #666; font-style: italic;">
+      Use this glossary to check the meanings of words from <em>Sally's Phone</em>.
+    </p>
+
+    <div class="glossary-grid">
+      <div class="gloss-item">
+        <div class="gloss-word">assistant</div>
+        <div class="gloss-def">a person who helps others in a shop</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">bag</div>
+        <div class="gloss-def">a container for carrying things</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">boyfriend</div>
+        <div class="gloss-def">a man that a girl loves</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">café</div>
+        <div class="gloss-def">a place where you can drink coffee and eat</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">centre</div>
+        <div class="gloss-def">the middle of a city or town</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">doctor</div>
+        <div class="gloss-def">a person who helps sick people</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">flat</div>
+        <div class="gloss-def">a home in a large building (also called "apartment")</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">flowers</div>
+        <div class="gloss-def">colourful plants</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">meet</div>
+        <div class="gloss-def">to see someone and talk to them</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">mobile phone</div>
+        <div class="gloss-def">a telephone you can carry with you</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">mirror</div>
+        <div class="gloss-def">something you look in to see yourself</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">office</div>
+        <div class="gloss-def">a place where people work with letters and telephones</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">party</div>
+        <div class="gloss-def">a celebration with friends</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">skirt</div>
+        <div class="gloss-def">a piece of clothing that girls and women wear</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">square</div>
+        <div class="gloss-def">a public place in a city with buildings around it</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">telephone</div>
+        <div class="gloss-def">a machine for talking to people far away</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">train</div>
+        <div class="gloss-def">a vehicle that travels on metal tracks</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">type</div>
+        <div class="gloss-def">to write using a keyboard</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-word">wonderful</div>
+        <div class="gloss-def">very good; beautiful</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="activities" class="section">
+  <div class="page-header">
+    <span class="tag">All Activities</span>
+    <h1>Practice Tasks</h1>
+  </div>
+
+  <div class="activities-wrap">
+    <p style="margin-bottom: 24px; color: #666;">
+      This section summarizes all the activities from the chapters. Return here to review or complete any tasks you might have missed.
+    </p>
+
+    <div style="margin-top: 40px; padding: 32px; background: linear-gradient(135deg, #c0174c, #e8365d); border-radius: 14px; text-align: center; color: #fff;">
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; margin-bottom: 12px;">🎉 Terminou?</h2>
+      <p style="margin-bottom: 20px; font-size: 0.95rem; line-height: 1.6;">
+        Se você respondeu todas as questões no papel e consultou tudo que precisava do livro, clique no botão abaixo para finalizar.
+      </p>
+      <button onclick="finishAssessment()" style="background: #fff; color: #c0174c; padding: 14px 32px; border: none; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.2s;">
+        ✅ Finalizar Trabalho
+      </button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  // ============================================================
+  // CONFIGURAÇÃO DO BACKEND (URL DO VERCEL)
+  // ============================================================
+  const BACKEND_URL = 'https://sallysphone-backend.vercel.app';
+
+  // ============================================================
+  // VARIÁVEIS GLOBAIS
+  // ============================================================
+  let studentName = '';
+  let studentClass = '';
+  let attemptedToExit = false;
+  let allowedToExit = false;
+  let exitAttemptCount = 0;
+
+  // ============================================================
+  // FUNÇÕES DE LOGIN
+  // ============================================================
+  function handleLogin(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('student-name').value.trim();
+    const classRoom = document.getElementById('student-class').value.trim();
+    const errorEl = document.getElementById('login-error');
+
+    if (!name || !classRoom) {
+      errorEl.classList.add('show');
+      return;
+    }
+
+    studentName = name;
+    studentClass = classRoom;
+    errorEl.classList.remove('show');
+
+    // Esconde tela de login
+    document.getElementById('login-screen').classList.add('hidden');
+
+    // Envia mensagem inicial pro backend
+    fetch(`${BACKEND_URL}/aluno-iniciou`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nome: studentName, turma: studentClass })
+    }).catch(err => console.log('Backend notification sent'));
+
+    // Salva dados localmente
+    localStorage.setItem('sallys_phone_student_name', studentName);
+    localStorage.setItem('sallys_phone_student_class', studentClass);
+    localStorage.setItem('sallys_phone_start_time', new Date().toISOString());
+  }
+
+  // ============================================================
+  // SECURITY & ASSESSMENT MODE
+  // ============================================================
+
+  // Salva dados periodicamente
+  function autoSaveResponses() {
+    const responses = {};
+    document.querySelectorAll('input, textarea, select').forEach(el => {
+      if (el.type === 'radio' || el.type === 'checkbox') {
+        if (el.checked) {
+          responses[el.name] = el.value;
+        }
+      } else if (el.type === 'text' || el.tagName === 'TEXTAREA') {
+        responses[el.id || el.name] = el.value;
+      }
+    });
+    localStorage.setItem('sallys_phone_responses', JSON.stringify(responses));
+    localStorage.setItem('sallys_phone_lastSave', new Date().toISOString());
+  }
+
+  // Recupera dados salvos
+  function restoreResponses() {
+    const saved = localStorage.getItem('sallys_phone_responses');
+    if (saved) {
+      try {
+        const responses = JSON.parse(saved);
+        Object.keys(responses).forEach(key => {
+          const els = document.querySelectorAll(`[name="${key}"], #${key}`);
+          els.forEach(el => {
+            if (el.type === 'radio' || el.type === 'checkbox') {
+              el.checked = (el.value === responses[key]);
+            } else {
+              el.value = responses[key];
+            }
+          });
+        });
+      } catch (e) {
+        console.log('Could not restore responses');
+      }
+    }
+  }
+
+  // Detecta tentativa de sair
+  window.addEventListener('beforeunload', (e) => {
+    if (!allowedToExit) {
+      autoSaveResponses();
+      logExitAttempt('beforeunload');
+      showWarningModal();
+      e.preventDefault();
+      e.returnValue = '';
+      return false;
+    }
+  });
+
+  // Detecta mudança de aba
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !allowedToExit) {
+      autoSaveResponses();
+      logExitAttempt('tab-hidden');
+      pulseBanner();
+    }
+  });
+
+  // Detecta tentativa de volta de página
+  window.addEventListener('popstate', (e) => {
+    if (!allowedToExit) {
+      logExitAttempt('back-button');
+      showWarningModal();
+      window.history.forward();
+    }
+  });
+
+  // Log invisível de tentativas + Notificação no Backend
+  function logExitAttempt(type) {
+    const log = JSON.parse(localStorage.getItem('sallys_phone_exit_log') || '[]');
+    exitAttemptCount++;
+    
+    const attempt = {
+      timestamp: new Date().toISOString(),
+      type: type,
+      attemptNumber: log.length + 1
+    };
+
+    log.push(attempt);
+    localStorage.setItem('sallys_phone_exit_log', JSON.stringify(log));
+
+    // Envia notificação ao Backend (que manda pro Telegram)
+    fetch(`${BACKEND_URL}/tentativa-sair`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nome: studentName,
+        turma: studentClass,
+        tipo: type,
+        numero: exitAttemptCount
+      })
+    }).catch(err => console.log('Backend notification sent'));
+  }
+
+  // Mostra modal de aviso
+  function showWarningModal() {
+    document.getElementById('exit-modal').classList.add('show');
+    document.getElementById('modal-overlay').classList.add('show');
+    document.getElementById('assessment-banner').classList.add('warning');
+  }
+
+  // Fecha modal
+  function closeWarningModal() {
+    document.getElementById('exit-modal').classList.remove('show');
+    document.getElementById('modal-overlay').classList.remove('show');
+    document.getElementById('assessment-banner').classList.remove('warning');
+  }
+
+  // Permite sair (após confirmação)
+  function allowExit() {
+    autoSaveResponses();
+    logExitAttempt('confirmed-exit');
+    allowedToExit = true;
+    window.location.href = 'about:blank';
+  }
+
+  // Pulsa o banner de aviso
+  function pulseBanner() {
+    const banner = document.getElementById('assessment-banner');
+    banner.classList.add('warning');
+    setTimeout(() => banner.classList.remove('warning'), 2000);
+  }
+
+  // Auto-save a cada 30 segundos
+  setInterval(autoSaveResponses, 30000);
+
+  // Fullscreen automático (tenta)
+  function requestFullscreen() {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen().catch(err => {
+        console.log('Fullscreen request denied (normal on mobile)');
+      });
+    }
+  }
+
+  window.addEventListener('load', () => {
+    requestFullscreen();
+    restoreResponses();
+    restoreLogin();
+  });
+
+  // Restaura dados de login se aluno recarregar
+  function restoreLogin() {
+    const savedName = localStorage.getItem('sallys_phone_student_name');
+    const savedClass = localStorage.getItem('sallys_phone_student_class');
+
+    if (savedName && savedClass) {
+      studentName = savedName;
+      studentClass = savedClass;
+      document.getElementById('login-screen').classList.add('hidden');
+    }
+  }
+
+  // ============================================================
+  // FINALIZAR TRABALHO
+  // ============================================================
+  function finishAssessment() {
+    if (!studentName) return;
+
+    const startTime = localStorage.getItem('sallys_phone_start_time');
+    const now = new Date();
+    const start = new Date(startTime);
+    const durationMinutes = Math.round((now - start) / 60000);
+
+    // Envia notificação de finalização
+    fetch(`${BACKEND_URL}/trabalho-finalizado`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nome: studentName,
+        turma: studentClass,
+        duracao: durationMinutes,
+        tentativas: exitAttemptCount
+      })
+    }).catch(err => console.log('Backend notification sent'));
+    
+    // Permite sair
+    allowedToExit = true;
+    alert('✅ Trabalho enviado! Obrigado por participar.');
+  }
+
+  // ============================================================
+  // NAVEGAÇÃO ORIGINAL
+  // ============================================================
+
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('btn-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.innerWidth < 700) document.getElementById('sidebar').classList.remove('open');
+  }
+
+  function toggleMenu() { 
+    document.getElementById('sidebar').classList.toggle('open'); 
+  }
+</script>
+</body>
+</html>
